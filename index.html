@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THORYXX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5f7fb;--ink2:rgba(245,247,251,.76);--ink3:rgba(245,247,251,.5);--line:rgba(255,255,255,.11);--hero:clamp(150px,21vh,210px);--side:clamp(270px,21.5vw,390px);--font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;--clock:'Outfit','Inter',-apple-system,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:#06080d url(wallpaper.jpg) center 45%/cover fixed no-repeat;-webkit-font-smoothing:antialiased;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(3,5,9,.55)),linear-gradient(180deg,rgba(3,5,9,.2),rgba(3,5,9,.4))}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+
+/* ── Liquid glass ── */
+.g,.ql-item{position:relative;isolation:isolate;background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 38%,rgba(255,255,255,.085));-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.06);backdrop-filter:blur(22px) saturate(180%) brightness(1.06);box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 26px rgba(255,255,255,.04),0 22px 50px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.3)}
+.g::before,.ql-item::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:-1;background:linear-gradient(140deg,rgba(255,255,255,.6),rgba(255,255,255,.04) 32%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.34));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.g::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.17),transparent 62%)}
+.g:hover::after{opacity:1}
+.lg .g,.lg .ql-item{-webkit-backdrop-filter:url(#lgf) blur(18px) saturate(180%) brightness(1.06);backdrop-filter:url(#lgf) blur(18px) saturate(180%) brightness(1.06)}
+
+/* ── Layout ── */
+.stage{position:relative;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,var(--side)) minmax(0,860px) minmax(0,var(--side));justify-content:center;gap:clamp(16px,2vw,34px);padding:0 clamp(16px,2.4vw,40px);align-items:start;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.center{height:100%;overflow-y:auto;padding-bottom:28px;scrollbar-width:none;display:flex;flex-direction:column;gap:16px}
+.center::-webkit-scrollbar{display:none}
+.side{margin-top:var(--hero);max-height:calc(100dvh - var(--hero) - 28px);overflow-y:auto;padding:18px;border-radius:30px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 2px}
+.side-head h2{font-size:15px;font-weight:600}
+.round{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);font-size:18px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.round:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+
+/* ── Hero ── */
+.hero{height:var(--hero);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.clock{font-family:var(--clock);font-weight:200;font-size:calc(var(--hero)*.68);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 25%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 32px rgba(0,0,0,.5))}
+.date{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2);padding-left:.3em}
+
+/* ── Search / quick links ── */
+.search{display:flex;align-items:center;width:min(520px,100%);margin:0 auto;min-height:54px;padding:5px 6px 5px 10px;border-radius:999px;flex:none}
+.search select{appearance:none;-webkit-appearance:none;background:transparent;border:0;outline:0;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);padding:0 12px;min-width:112px;cursor:pointer}
+.search select option{background:#12151c}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:15px;padding:0 12px;height:42px}
+.search input::placeholder{color:var(--ink3)}
+.search button{width:42px;height:42px;border-radius:50%;border:0;background:#eef2f8;color:#10141c;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.search button:hover{transform:scale(1.07)}
+.search svg{width:18px;height:18px}
+.ql-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;flex:none}
+.ql-item{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;font-size:12px;color:var(--ink);text-decoration:none;white-space:nowrap;cursor:grab;user-select:none;transition:transform .2s}
+.ql-item:hover{transform:translateY(-2px)}
+.drag-over{outline:2px solid rgba(255,255,255,.6)!important}.is-dragging{opacity:.35}
+
+/* ── Habits ── */
+.hab{border-radius:30px;flex:none;overflow:hidden}
+.hab-head{display:flex;align-items:center;justify-content:space-between;padding:15px 22px 13px;border-bottom:1px solid var(--line)}
+.hab-title{font-size:12px;font-weight:600;letter-spacing:.14em;display:flex;gap:9px;align-items:center}
+.hab-tools{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.12em;color:var(--ink3)}
+.hab-tools i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9bd8b2;box-shadow:0 0 9px rgba(155,216,178,.7);margin-right:6px}
+.hab-tools button{width:28px;height:28px;font-size:15px}
+#habBody{padding:16px 20px 14px;display:flex;flex-direction:column;gap:14px}
+.hab-summary{display:flex;align-items:center;gap:14px}
+.hab-ring-wrap{position:relative;width:52px;height:52px;flex:none}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.hab-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#d3e2f5 calc(var(--p)*1%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));transition:--p .7s ease}
+.hab-pct{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600}
+.hab-sum b{font-size:19px;font-weight:600}.hab-sum b span{font-weight:400;color:var(--ink3)}
+.hab-sum>span{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+.hab-week-mini{display:flex;align-items:flex-end;gap:4px;height:28px;margin-left:auto;width:160px}
+.hab-week-mini i{flex:1;height:100%;border-radius:4px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.hab-week-mini i::after{content:'';position:absolute;inset:auto 0 0;height:var(--h);background:#d3e2f5;opacity:.78}
+.hab-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.hab-row{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:12px}
+.hab-row.done{background:rgba(184,215,195,.12);border-color:rgba(184,215,195,.22)}
+.hab-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hab-row.done .hab-name{color:var(--ink2)}
+.hab-chk{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:9px;font-weight:700;flex:none}
+.hab-row.done .hab-chk{background:#b8d7c3;border-color:#b8d7c3;color:#132219}
+.hab-foot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink3)}.hab-month{margin-left:auto}
+.hab-dot{width:7px;height:7px;border-radius:50%;background:var(--ink3)}.hab-dot.ok{background:#9bd8b2}.hab-dot.loading{animation:blink 1s infinite}.hab-dot.offline,.hab-dot.error{background:#e8c27a}
+@keyframes blink{50%{opacity:.3}}
+.hab-empty{text-align:center;padding:18px 6px;font-size:12px;color:var(--ink2);line-height:1.6}.hab-empty p{margin-bottom:12px}
+
+/* ── Widgets ── */
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:none}
+.widget{border-radius:30px;padding:18px 20px;min-height:176px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.w-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+.w-head button{font-size:11px;font-weight:500;color:var(--ink2);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;cursor:pointer}
+.w-head button:hover{background:rgba(255,255,255,.18)}
+.wx-main{display:flex;align-items:center;gap:14px}.wx-ico{font-size:46px;line-height:1}
+.wx-t{font-family:var(--clock);font-weight:300;font-size:46px;line-height:1}
+.wx-d{font-size:12px;color:var(--ink2);margin-top:4px}
+.wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.wx-days div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.06);font-size:11px;color:var(--ink2)}
+.wx-days i{font-style:normal;font-size:18px}.wx-days b{font-weight:600;color:var(--ink)}
+.w-note{font-size:11px;color:var(--ink3)}
+.wx-form{display:flex;gap:8px}.wx-form input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;font-size:13px;outline:0}
+.ft-body{display:flex;align-items:center;gap:18px;flex:1}
+.ft-ring{position:relative;width:104px;height:104px;flex:none}
+.ft-ring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#d3e2f5 calc(var(--p)*1%),rgba(255,255,255,.13) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.ft-ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--clock);font-weight:300;font-size:30px;font-variant-numeric:tabular-nums}
+.ft-ctl{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.25)}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:6px 0;font-size:12px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:rgba(255,255,255,.2);color:#fff;font-weight:600}
+.ft-go{border:0;border-radius:999px;padding:10px;font-size:13px;font-weight:600;background:#eef2f8;color:#10141c;cursor:pointer}
+.ft-go:hover{filter:brightness(.94)}
+
+/* ── Tiles (sites / folders) ── */
+.bk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bk-card,.add-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 6px 11px;border-radius:22px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.bk-card:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.bk-ico{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:24px;line-height:1}
+.bk-label{font-size:11px;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.add-card{background:transparent;border-style:dashed;border-color:rgba(255,255,255,.22);box-shadow:none;color:var(--ink3)}
+.add-card .bk-ico{background:transparent;font-size:22px}
+.bk-actions{position:absolute;top:5px;right:5px;display:flex;gap:3px;opacity:0;transition:opacity .15s}.bk-card:hover .bk-actions{opacity:1}
+.bk-act{width:20px;height:20px;border-radius:50%;border:0;background:rgba(10,13,20,.85);color:#fff;font-size:11px;cursor:pointer}.bk-act-d{color:#ff9b9b}
+.folder-list{display:flex;flex-direction:column;gap:12px}
+.folder-card{padding:12px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.folder-card-head{display:flex;align-items:center;gap:9px;min-width:0}
+.folder-emoji{font-size:22px}.folder-name{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder-mini{width:24px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);cursor:pointer}.folder-mini.danger{color:#ffb1b1}
+.folder-sites{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.folder-site{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.05)}
+.folder-site>a{display:flex;align-items:center;gap:9px;flex:1;min-width:0;color:var(--ink);text-decoration:none;font-size:12px}
+.folder-site-emoji{font-size:16px}.folder-site-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder-site-tools{display:flex;gap:2px;opacity:0;transition:opacity .15s}.folder-site:hover .folder-site-tools{opacity:1}
+.folder-site-tools button{border:0;background:transparent;color:var(--ink2);cursor:pointer;padding:2px 4px}
+.folder-add-site{width:100%;margin-top:9px;padding:8px;border:1px dashed rgba(255,255,255,.2);border-radius:12px;background:transparent;font-size:12px;color:var(--ink3);cursor:pointer}
+.folder-add-site:hover{background:rgba(255,255,255,.08);color:#fff}
+.folder-empty{font-size:12px;line-height:1.6;color:var(--ink3);padding:6px 2px}
+
+/* ── Settings / modal ── */
+.fab{position:fixed;right:18px;bottom:18px;width:40px;height:40px;opacity:.7;z-index:50}.fab:hover{opacity:1}
+.settings{position:fixed;right:18px;bottom:68px;width:min(330px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow-y:auto;padding:20px;border-radius:26px;z-index:60;background:rgba(18,21,29,.86);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(12px) scale(.97);pointer-events:none;transition:.25s cubic-bezier(.22,1,.36,1)}
+.settings.open{opacity:1;transform:none;pointer-events:auto}
+.settings h3{font-size:16px;margin-bottom:16px}
+.s-sect{margin-bottom:18px}.s-label{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:9px}
+.tog-row{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.tog{width:38px;height:22px;border-radius:11px;border:0;background:rgba(255,255,255,.18);position:relative;cursor:pointer}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog.on{background:#7fd1a0}.tog.on::after{transform:translateX(16px)}
+.s-input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 11px;font-size:12px;outline:0}
+.ql-mgr-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px}
+.btn{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);font-size:12px;font-weight:600;cursor:pointer}
+.btn-p{background:#eef2f8;color:#10141c;border-color:transparent}
+.hab-note{font-size:11px;line-height:1.5;color:var(--ink3);margin-top:8px}.hab-conn-ok{display:flex;align-items:center;gap:8px;font-size:12px}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}.overlay.open{display:flex}
+.modal{width:400px;max-width:92vw;padding:26px;border-radius:28px;background:rgba(20,23,31,.92);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:18px}
+.mf{margin-bottom:14px}.mf label{display:block;font-size:12px;color:var(--ink2);margin-bottom:7px}
+.mf input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 13px;font-size:14px;outline:0}
+.icon-input-row{display:flex;gap:10px}.icon-preview{width:48px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.07);font-size:24px}
+.icon-hint{margin-top:6px;font-size:11px;color:var(--ink3)}
+.modal-actions{display:flex;gap:8px;margin-top:20px}
+.toast{position:fixed;top:20px;right:20px;z-index:200;padding:11px 18px;border-radius:14px;font-size:13px;background:rgba(18,21,29,.92);border:1px solid rgba(255,255,255,.16);transform:translateX(130%);transition:transform .3s;pointer-events:none}.toast.show{transform:none}
+
+@media(max-width:1180px){
+ body{overflow:auto}.stage{height:auto;grid-template-columns:minmax(0,640px);padding-bottom:30px}
+ .center{height:auto;overflow:visible;order:-1}.side{margin-top:0;max-height:none}
+}
+@media(max-width:640px){.widgets{grid-template-columns:1fr}.hab-week-mini{display:none}.bk-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<div class="stage">
+  <aside class="side g" id="bkSection" aria-label="Сайты">
+    <div class="side-head"><h2>Сайты</h2><button class="round" type="button" onclick="openBkModal()" aria-label="Добавить сайт">＋</button></div>
+    <div class="bk-grid" id="bkGrid"></div>
+  </aside>
+
+  <main class="center">
+    <header class="hero"><div class="clock" id="clock">--:--</div><div class="date" id="dateStr"></div></header>
+    <div class="search g">
+      <select id="engineSel" aria-label="Поисковик">
+        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://www.google.com/search?q=">Google</option><option value="https://yandex.ru/search/?text=">Yandex</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://search.brave.com/search?q=">Brave</option><option value="https://www.youtube.com/results?search_query=">YouTube</option><option value="https://github.com/search?q=">GitHub</option><option value="https://stackoverflow.com/search?q=">StackOverflow</option><option value="https://www.reddit.com/search/?q=">Reddit</option><option value="https://www.wikipedia.org/search-redirect.php?search=">Wikipedia</option>
+      </select>
+      <input id="searchInp" type="text" placeholder="Поиск в интернете..." autocomplete="off">
+      <button id="searchBtn" type="button" aria-label="Искать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    </div>
+    <div class="ql-list" id="qlList"></div>
+
+    <section class="hab g" aria-label="Привычки">
+      <div class="hab-head"><div class="hab-title"><span>✳</span> МОЙ ПРОГРЕСС</div><div class="hab-tools"><span><i></i>LIVE SYNC</span><button class="round" onclick="habRefresh()" title="Обновить" aria-label="Обновить">↻</button></div></div>
+      <div id="habBody"></div>
+    </section>
+
+    <div class="widgets">
+      <section class="widget g" id="wxBox" aria-label="Погода"></section>
+      <section class="widget g" aria-label="Фокус">
+        <div class="w-head"><span>Фокус</span><span class="w-note" id="ftCount"></span></div>
+        <div class="ft-body">
+          <div class="ft-ring"><i id="ftRing" style="--p:0"></i><b id="ftTime">25:00</b></div>
+          <div class="ft-ctl">
+            <div class="seg" id="ftModes"><button data-m="25" class="on">25</button><button data-m="50">50</button><button data-m="5">Пауза</button></div>
+            <button class="ft-go" id="ftGo" type="button">Старт</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="side g" id="folderSection" aria-label="Папки">
+    <div class="side-head"><h2>Папки</h2><button class="round" type="button" onclick="createFolder()" aria-label="Создать папку">＋</button></div>
+    <div class="folder-list" id="folderList"></div>
+  </aside>
+</div>
+
+<button class="fab round g" id="settingsBtn" onclick="toggleSettings()" aria-label="Параметры">⚙</button>
+<div class="settings" id="settingsPanel">
+  <h3>Параметры</h3>
+  <div class="s-sect"><div class="s-label">Привычки (Habit Tracker)</div><div id="habConn"></div></div>
+  <div class="s-sect"><div class="tog-row"><span>Эффект жидкого стекла</span><button class="tog on" id="tog-lg" onclick="toggleLG()" aria-label="Переключить"></button></div><div class="hab-note">Преломление фона работает в Chrome. Если тормозит — выключите.</div></div>
+  <div class="s-sect"><div class="s-label">Быстрые ссылки</div><div id="qlMgr"></div>
+    <div style="display:flex;gap:5px;margin-top:8px"><input class="s-input" id="qlN" placeholder="Название" style="flex:1"><input class="s-input" id="qlU" placeholder="URL" style="flex:2"><button class="round" style="flex:none" onclick="addQL()">＋</button></div>
+  </div>
+  <div style="display:flex;gap:8px"><button class="btn" onclick="if(confirm('Сбросить ВСЕ данные?')){localStorage.clear();location.reload()}">Сброс</button><button class="btn btn-p" onclick="toggleSettings()">Готово</button></div>
+</div>
+
+<div class="overlay" id="bkOverlay" onclick="closeIfBg(event,'bkOverlay')">
+  <div class="modal">
+    <div class="modal-title" id="bkModalTitle">Новая закладка</div>
+    <div class="mf"><label>Название</label><input type="text" id="bkName" placeholder="Название сайта"></div>
+    <div class="mf"><label>Адрес</label><input type="text" id="bkUrl" placeholder="https://..."></div>
+    <div class="mf"><label for="bkEmoji">Иконка — любой символ или эмодзи</label><div class="icon-input-row"><input type="text" id="bkEmoji" maxlength="16" placeholder="⚖️  🎮  🍎  💻" autocomplete="off"><span class="icon-preview" id="bkEmojiPreview">🌐</span></div><div class="icon-hint">Открыть эмодзи на macOS: Ctrl + ⌘ + Пробел</div></div>
+    <div class="modal-actions"><button class="btn" onclick="closeBkModal()">Отмена</button><button class="btn btn-p" onclick="saveBk()">Сохранить</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var DAYS_RU=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+var MONTHS_RU=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function pad(n){return n<10?'0'+n:String(n);}
+function $(id){return document.getElementById(id);}
+
+var DEFAULT_BK = [{name:'RGB цвета',url:'https://rgbcolorcode.com',emoji:'🎨',color:'red'},{name:'Qwen AI',url:'https://chat.qwen.ai',emoji:'🤖',color:'cyan'},{name:'Gemini',url:'https://gemini.google.com',emoji:'✨',color:'yellow'},{name:'ChatGPT',url:'https://chat.openai.com',emoji:'💬',color:'green'},{name:'Шрифты',url:'https://fonts.google.com',emoji:'🔤',color:'purple'},{name:'Microsoft',url:'https://microsoft365.com',emoji:'🟦',color:'cyan'},{name:'GitHub',url:'https://github.com',emoji:'🐙',color:'orange'},{name:'YouTube',url:'https://youtube.com',emoji:'▶️',color:'red'}];
+var DEFAULT_QL = [{name:'Claude',url:'https://claude.ai',ico:'🤖'},{name:'DeepSeek',url:'https://chat.deepseek.com',ico:'🔮'},{name:'Maps',url:'https://maps.google.com',ico:'🗺️'},{name:'Translate',url:'https://translate.google.com',ico:'🌍'},{name:'Weather',url:'https://weather.com',ico:'🌤️'},{name:'Codepen',url:'https://codepen.io',ico:'💻'}];
+
+// Те же ключи localStorage, что и в v3 / SHOWYOURSELECT — данные не теряются
+var BK=lsGet('sys_bk',DEFAULT_BK);
+BK=Array.isArray(BK)?BK.map(function(b){return Object.assign({},b,{emoji:b.emoji||b.icon||'🌐'});}):DEFAULT_BK.slice();
+var FOLDERS=lsGet('thoryxx_folders',[]);FOLDERS=Array.isArray(FOLDERS)?FOLDERS:[];
+var QL=lsGet('sys_ql',DEFAULT_QL),ENGINE=lsGet('sys_engine','https://duckduckgo.com/?q='),FX=lsGet('thx_fx',{lg:true});
+var editBkIdx=null,selEmoji='🌐',sortAZ=false;
+function saveAll(){lsSet('sys_bk',BK);lsSet('sys_ql',QL);}
+
+function tick(){var n=new Date();$('clock').textContent=pad(n.getHours())+':'+pad(n.getMinutes());$('dateStr').textContent=DAYS_RU[n.getDay()]+', '+n.getDate()+' '+MONTHS_RU[n.getMonth()]+' '+n.getFullYear();}
+tick();setInterval(tick,15000);
+
+$('engineSel').value=ENGINE;
+$('engineSel').addEventListener('change',function(){ENGINE=this.value;lsSet('sys_engine',ENGINE);});
+function doSearch(){var q=$('searchInp').value.trim();if(q)window.open(ENGINE+encodeURIComponent(q),'_blank');}
+$('searchBtn').addEventListener('click',doSearch);
+$('searchInp').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+
+
+function renderBK() {
+  var grid = document.getElementById('bkGrid');
+  grid.innerHTML = '';
+  var list = BK.slice();
+  if (sortAZ) list.sort(function(a,b) { return a.name.localeCompare(b.name); });
+
+  list.forEach(function(bk) {
+    var realIdx = BK.indexOf(bk);
+    var a = document.createElement('a');
+    a.className = 'bk-card';
+    a.href = bk.url; a.target = '_blank'; a.rel = 'noopener';
+    a.draggable = true;
+    var actions = document.createElement('div'); actions.className = 'bk-actions';
+    var edit = document.createElement('button'); edit.className = 'bk-act bk-act-e'; edit.type = 'button'; edit.title = 'Изменить'; edit.textContent = '✎';
+    var del = document.createElement('button'); del.className = 'bk-act bk-act-d'; del.type = 'button'; del.title = 'Удалить'; del.textContent = '×';
+    actions.append(edit, del);
+    var ico = document.createElement('div'); ico.className = 'bk-ico'; ico.textContent = bk.emoji || '🌐';
+    var label = document.createElement('span'); label.className = 'bk-label'; label.textContent = bk.name || 'Без названия';
+    a.append(actions, ico, label);
+    edit.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); openBkModal(realIdx); });
+    del.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); delBK(realIdx); });
+    a.addEventListener('dragstart', function(e) { e.dataTransfer.setData('text/plain', String(realIdx)); e.dataTransfer.effectAllowed='move'; a.classList.add('is-dragging'); });
+    a.addEventListener('dragend', function() { a.classList.remove('is-dragging'); grid.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');}); });
+    a.addEventListener('dragover', function(e) { e.preventDefault(); a.classList.add('drag-over'); });
+    a.addEventListener('dragleave', function() { a.classList.remove('drag-over'); });
+    a.addEventListener('drop', function(e) {
+      e.preventDefault(); a.classList.remove('drag-over');
+      var from = Number(e.dataTransfer.getData('text/plain')), to = BK.indexOf(bk);
+      if (!Number.isInteger(from) || from < 0 || from >= BK.length || from === to) return;
+      var item = BK.splice(from, 1)[0]; BK.splice(to, 0, item);
+      saveAll(); renderBK();
+    });
+    grid.appendChild(a);
+  });
+  var add = document.createElement('button');
+  add.type='button'; add.className = 'add-card';
+  add.innerHTML = '<div class="bk-ico">＋</div><span class="bk-label">Добавить</span>';
+  add.onclick = function() { openBkModal(); };
+  grid.appendChild(add);
+}
+
+
+// ПАПКИ И САЙТЫ В ПРАВОЙ КОЛОНКЕ
+function saveFolders() { lsSet('thoryxx_folders', FOLDERS); }
+function createFolder() {
+  var name = prompt('Название папки:'); if (!name || !name.trim()) return;
+  var emoji = prompt('Эмодзи папки:', '📁');
+  FOLDERS.push({ id:'f'+Date.now(), name:name.trim(), emoji:(emoji||'📁').trim(), sites:[] });
+  saveFolders(); renderFolders(); toast('Папка создана ✓');
+}
+function addFolderSite(id) {
+  var f=FOLDERS.find(function(x){return x.id===id;}); if(!f)return;
+  var name=prompt('Название сайта:'); if(!name||!name.trim())return;
+  var url=prompt('Адрес сайта:'); if(!url||!url.trim())return;
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  var emoji=prompt('Иконка сайта:','🌐');
+  f.sites.push({name:name.trim(),url:url.trim(),emoji:(emoji||'🌐').trim()});
+  saveFolders();renderFolders();toast('Сайт добавлен ✓');
+}
+function editFolder(id) {
+  var f=FOLDERS.find(function(x){return x.id===id;});if(!f)return;
+  var n=prompt('Название папки:',f.name);if(n&&n.trim())f.name=n.trim();
+  var e=prompt('Иконка папки:',f.emoji||'📁');if(e&&e.trim())f.emoji=e.trim();
+  saveFolders();renderFolders();
+}
+function deleteFolder(id) {
+  var f=FOLDERS.find(function(x){return x.id===id;});if(!f)return;
+  if(!confirm('Удалить папку «'+f.name+'» вместе с сайтами внутри?'))return;
+  FOLDERS=FOLDERS.filter(function(x){return x.id!==id;});saveFolders();renderFolders();
+}
+function editFolderSite(id,i) {
+  var f=FOLDERS.find(function(x){return x.id===id;});if(!f||!f.sites[i])return;
+  var x=f.sites[i],n=prompt('Название сайта:',x.name);if(n===null)return;
+  var u=prompt('Адрес сайта:',x.url);if(u===null)return;
+  if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+  var e=prompt('Иконка сайта:',x.emoji||'🌐');
+  x.name=n.trim()||x.name;x.url=u.trim()||x.url;x.emoji=(e||x.emoji||'🌐').trim();
+  saveFolders();renderFolders();
+}
+function deleteFolderSite(id,i) {
+  var f=FOLDERS.find(function(x){return x.id===id;});if(!f||!f.sites[i])return;
+  if(!confirm('Удалить сайт «'+f.sites[i].name+'»?'))return;
+  f.sites.splice(i,1);saveFolders();renderFolders();
+}
+function renderFolders() {
+  var root=document.getElementById('folderList');if(!root)return;root.innerHTML='';
+  if(!FOLDERS.length){var empty=document.createElement('div');empty.className='folder-empty';empty.textContent='Создайте папку для группировки сайтов';root.appendChild(empty);}
+  FOLDERS.forEach(function(f){
+    var card=document.createElement('section');card.className='folder-card';
+    var head=document.createElement('div');head.className='folder-card-head';
+    var em=document.createElement('span');em.className='folder-emoji';em.textContent=f.emoji||'📁';
+    var name=document.createElement('span');name.className='folder-name';name.textContent=f.name;
+    var edit=document.createElement('button');edit.className='folder-mini';edit.textContent='⋯';edit.title='Настроить';edit.onclick=function(){editFolder(f.id);};
+    var del=document.createElement('button');del.className='folder-mini danger';del.textContent='×';del.title='Удалить';del.onclick=function(){deleteFolder(f.id);};
+    head.append(em,name,edit,del);card.appendChild(head);
+    var list=document.createElement('div');list.className='folder-sites';
+    (f.sites||[]).forEach(function(site,i){
+      var row=document.createElement('div');row.className='folder-site';
+      var link=document.createElement('a');link.href=site.url;link.target='_blank';link.rel='noopener';
+      var si=document.createElement('span');si.className='folder-site-emoji';si.textContent=site.emoji||'🌐';
+      var sn=document.createElement('span');sn.className='folder-site-name';sn.textContent=site.name;link.append(si,sn);
+      var tools=document.createElement('span');tools.className='folder-site-tools';
+      var eb=document.createElement('button');eb.textContent='✎';eb.title='Изменить';eb.onclick=function(){editFolderSite(f.id,i);};
+      var db=document.createElement('button');db.textContent='×';db.title='Удалить';db.onclick=function(){deleteFolderSite(f.id,i);};
+      tools.append(eb,db);row.append(link,tools);list.appendChild(row);
+    });
+    var add=document.createElement('button');add.className='folder-add-site';add.textContent='＋ Добавить сайт';add.onclick=function(){addFolderSite(f.id);};
+    card.append(list,add);root.appendChild(card);
+  });
+}
+
+function openBkModal(idx) {
+  editBkIdx = (idx !== undefined) ? idx : null;
+  var bk = editBkIdx !== null ? BK[editBkIdx] : null;
+  document.getElementById('bkModalTitle').textContent = editBkIdx !== null ? 'Изменить закладку' : 'Новая закладка';
+  document.getElementById('bkName').value = bk ? bk.name : '';
+  document.getElementById('bkUrl').value  = bk ? bk.url  : '';
+  selEmoji = bk ? (bk.emoji || '🌐') : '🌐';
+  document.getElementById('bkEmoji').value = selEmoji;
+  document.getElementById('bkEmojiPreview').textContent = selEmoji || '✳';
+  document.getElementById('bkOverlay').classList.add('open');
+  setTimeout(function() { document.getElementById('bkName').focus(); }, 80);
+}
+
+function closeBkModal() { document.getElementById('bkOverlay').classList.remove('open'); editBkIdx = null; }
+
+function saveBk() {
+  var name = document.getElementById('bkName').value.trim();
+  var url  = document.getElementById('bkUrl').value.trim();
+  var emoji = document.getElementById('bkEmoji').value.trim() || '🌐';
+  if (!name || !url) { toast('Заполните название и адрес'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  var obj = { name: name, url: url, emoji: emoji };
+  if (editBkIdx !== null) BK[editBkIdx] = Object.assign({}, BK[editBkIdx], obj);
+  else BK.push(obj);
+  saveAll(); renderBK(); closeBkModal();
+  toast(editBkIdx !== null ? 'Закладка обновлена ✓' : 'Закладка добавлена ✓');
+}
+
+
+function delBK(i) {
+  if (!confirm('Удалить закладку "' + BK[i].name + '"?')) return;
+  BK.splice(i, 1); saveAll(); renderBK(); toast('Закладка удалена');
+}
+
+
+var bkEmojiInput = document.getElementById('bkEmoji');
+if (bkEmojiInput) bkEmojiInput.addEventListener('input', function() {
+  selEmoji = this.value.trim() || '✳';
+  document.getElementById('bkEmojiPreview').textContent = selEmoji;
+});
+renderBK();
+renderFolders();
+
+function renderQL() {
+  var el = document.getElementById('qlList'); el.innerHTML = '';
+  QL.forEach(function(q, i) {
+    var a = document.createElement('a');
+    a.className = 'ql-item'; a.href = q.url; a.target = '_blank'; a.rel = 'noopener';
+    a.draggable = true; a.dataset.index = i;
+    var icon = document.createElement('span'); icon.textContent = q.ico || '🔗';
+    var name = document.createElement('span'); name.textContent = q.name;
+    a.append(icon, name);
+    a.addEventListener('dragstart', function(e) { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed='move'; a.classList.add('is-dragging'); });
+    a.addEventListener('dragend', function() { a.classList.remove('is-dragging'); el.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');}); });
+    a.addEventListener('dragover', function(e) { e.preventDefault(); a.classList.add('drag-over'); });
+    a.addEventListener('dragleave', function() { a.classList.remove('drag-over'); });
+    a.addEventListener('drop', function(e) {
+      e.preventDefault(); a.classList.remove('drag-over');
+      var from = Number(e.dataTransfer.getData('text/plain')), to = QL.indexOf(q);
+      if (!Number.isInteger(from) || from < 0 || from >= QL.length || from === to) return;
+      var item = QL.splice(from, 1)[0]; QL.splice(to, 0, item);
+      lsSet('sys_ql', QL); renderQL();
+    });
+    el.appendChild(a);
+  });
+  renderQLMgr();
+}
+
+function renderQLMgr() {
+  var m = document.getElementById('qlMgr'); if (!m) return; m.innerHTML = '';
+  QL.forEach(function(q, i) {
+    var r = document.createElement('div'); r.className = 'ql-mgr-row';
+    r.innerHTML = '<span class="ql-mgr-name">' + (q.ico || '') + ' ' + q.name + '</span><span style="cursor:pointer;color:var(--accent2);font-size:12px" data-i="' + i + '">×</span>';
+    r.querySelector('[data-i]').addEventListener('click', function() { removeQL(i); });
+    m.appendChild(r);
+  });
+}
+
+function addQL() {
+  var n = document.getElementById('qlN').value.trim();
+  var u = document.getElementById('qlU').value.trim();
+  if (!n || !u) return;
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  QL.push({ name: n, url: u, ico: '🔗' });
+  lsSet('sys_ql', QL); renderQL();
+  document.getElementById('qlN').value = '';
+  document.getElementById('qlU').value = '';
+  toast('Ссылка добавлена ✓');
+}
+
+function removeQL(i) { QL.splice(i, 1); lsSet('sys_ql', QL); renderQL(); toast('Ссылка удалена'); }
+
+renderQL();
+
+var HAB = {
+  FILE: 'habit-tracker-sync.json', backoff: 0, busy: false,
+  cfg: lsGet('sys_hab_cfg', null) || { gist: '' },
+  cache: lsGet('sys_hab_cache', null), state: 'off', msg: '', kind: ''
+};
+if (HAB.cfg.gist) HAB.state = 'loading';
+
+function habEsc(s) { return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function habSet(state, msg, kind) { HAB.state = state; HAB.msg = msg || ''; HAB.kind = kind || ''; }
+function habErr(msg, kind) { var e = new Error(msg); e.kind = kind; return e; }
+function habParseId(s) { var m = String(s || '').trim().match(/([0-9a-f]{20,40})(?=[\/?#]|$)/i); return m ? m[1].toLowerCase() : ''; }
+function habTime(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function habMsg(t) { var el = document.getElementById('habMsg'); if (el) el.textContent = t; else toast(t); }
+
+// Тот же отбор записей, что в Habit Tracker (sanitize)
+function habSanitize(src) {
+  var o = {};
+  for (var k in src) {
+    var e = src[k];
+    if (e && typeof e === 'object' && isFinite(e.t) && /^[hcms]:/.test(k)) o[k] = { v: (e.v === undefined ? null : e.v), t: e.t };
+  }
+  return o;
+}
+
+
+// ── Привычки: только чтение, бережно к лимитам GitHub ──
+// Опрос ≥ 90 с, один запрос за раз, Retry-After / X-RateLimit-*, при ошибке остаётся последняя копия.
+var HAB_MIN=90000;
+async function habPull(){
+  if(!HAB.cfg.gist||HAB.busy)return;
+  HAB.busy=true;HAB.last=Date.now();habSet('loading');renderHabits();
+  try{
+    var r;
+    try{r=await fetch('https://api.github.com/gists/'+HAB.cfg.gist,{cache:'no-cache',headers:{'Accept':'application/vnd.github+json'}});}
+    catch(e){throw habErr('Нет сети','net');}
+    var rem=r.headers.get('X-RateLimit-Remaining'),reset=(+r.headers.get('X-RateLimit-Reset')||0)*1000,ra=(+r.headers.get('Retry-After')||0)*1000;
+    if(r.status===403||r.status===429){
+      HAB.backoff=Date.now()+(ra||(rem==='0'&&reset>Date.now()?reset-Date.now():5*60000));
+      throw habErr('Лимит GitHub','limit');
+    }
+    if(rem!==null&&+rem<=3&&reset>Date.now())HAB.backoff=reset;
+    if(r.status===404)throw habErr('Gist не найден — проверьте ID','notfound');
+    if(!r.ok)throw habErr('Ошибка GitHub '+r.status,'http');
+    var g=await r.json(),f=g.files&&g.files[HAB.FILE];
+    if(!f)throw habErr('В этом Gist нет файла '+HAB.FILE,'nofile');
+    var text=f.content;
+    if(f.truncated||text==null){try{text=await(await fetch(f.raw_url,{cache:'no-store'})).text();}catch(e){throw habErr('Нет сети','net');}}
+    var doc;try{doc=JSON.parse(text);}catch(e){throw habErr('Файл синхронизации повреждён','data');}
+    if(!doc||doc.app!=='habit-tracker'||!doc.items||typeof doc.items!=='object')throw habErr('Это не файл Habit Tracker','data');
+    var upd=Number(doc.updated)||0;
+    if(!HAB.cache||upd>=HAB.cache.updated)HAB.cache={items:habSanitize(doc.items),updated:upd,fetched:Date.now()};else HAB.cache.fetched=Date.now();
+    lsSet('sys_hab_cache',HAB.cache);habSet('ok');
+  }catch(e){habSet(e.kind==='net'?'offline':'error',e.message,e.kind);}
+  finally{HAB.busy=false;renderHabits();renderHabConn();}
+}
+function habPoll(){if(HAB.cfg.gist&&!document.hidden&&Date.now()>=HAB.backoff&&Date.now()-(HAB.last||0)>=HAB_MIN)habPull();}
+function habRefresh(){
+  if(!HAB.cfg.gist){habOpenSettings();return;}
+  if(Date.now()<HAB.backoff){toast('GitHub просит подождать — показана последняя копия');return;}
+  if(Date.now()-(HAB.last||0)<15000){toast('Только что обновлено');return;}
+  habPull();
+}
+
+async function habConnect(id) {
+  id = id || habParseId((document.getElementById('habGistInp') || {}).value);
+  if (!id) { habMsg('Не вижу ID Gist в введённом тексте'); return; }
+  var prevCfg = HAB.cfg, prevCache = HAB.cache;
+  HAB.cfg = { gist: id }; HAB.cache = null; HAB.backoff = 0; HAB.busy = false;
+  habMsg('Подключаю…'); await habPull();
+  if (HAB.state === 'error' && HAB.kind !== 'limit') {
+    var m = HAB.msg; HAB.cfg = prevCfg; HAB.cache = prevCache; habSet(prevCfg.gist ? 'ok' : 'off');
+    renderHabConn(); renderHabits(); habMsg(m); return;
+  }
+  lsSet('sys_hab_cfg', HAB.cfg); renderHabConn(); toast('Привычки подключены ✓');
+}
+async function habDiscover() {
+  var inp = document.getElementById('habTokInp'), token = inp ? inp.value.trim() : '';
+  if (!token) { habMsg('Вставьте токен GitHub'); return; }
+  inp.value = ''; habMsg('Ищу Gist…');
+  try {
+    var best = null;
+    for (var page = 1; page <= 10; page++) {
+      var r = await fetch('https://api.github.com/gists?per_page=100&page=' + page, { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token } });
+      if (r.status === 401) { habMsg('GitHub отклонил токен'); return; }
+      if (!r.ok) { habMsg('Ошибка GitHub ' + r.status); return; }
+      var list = await r.json();
+      list.forEach(function(g) { if (g.files && g.files[HAB.FILE] && (!best || g.created_at < best.created_at)) best = g; });
+      if (list.length < 100) break;
+    }
+    token = '';
+    if (!best) { habMsg('Gist с ' + HAB.FILE + ' не найден в этом аккаунте'); return; }
+    habConnect(best.id);
+  } catch (e) { habMsg('Нет сети'); }
+}
+function habDisconnect() {
+  HAB.cfg = { gist: '' }; HAB.cache = null; habSet('off');
+  lsSet('sys_hab_cfg', HAB.cfg); lsSet('sys_hab_cache', null);
+  renderHabConn(); renderHabits(); toast('Привычки отключены');
+}
+function habOpenSettings(ev) {
+  if (ev) ev.stopPropagation();
+  var p = document.getElementById('settingsPanel');
+  if (!p.classList.contains('open')) toggleSettings();
+  var i = document.getElementById('habGistInp'); if (i) i.focus();
+}
+
+function habModel() {
+  var c = HAB.cache; if (!c) return null;
+  var it = c.items, hs = [], k;
+  for (k in it) if (k.indexOf('h:') === 0) {
+    var v = it[k].v;
+    if (v && typeof v === 'object') hs.push({ id: k.slice(2), e: v.e || '•', n: String(v.n || ''), o: isFinite(v.o) ? v.o : 0 });
+  }
+  hs.sort(function(a, b) { return a.o - b.o || (a.id < b.id ? -1 : 1); });
+  function on(dt, id) { var e = it['c:' + dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + ':' + id + ':' + dt.getDate()]; return !!e && e.v === 1; }
+  var now = new Date(), Y = now.getFullYear(), M = now.getMonth(), D = now.getDate(), done = 0;
+  var rows = hs.map(function(h) { var d = on(now, h.id); if (d) done++; return { h: h, d: d }; });
+  var week = [];
+  for (var i = 6; i >= 0; i--) {
+    var dt = new Date(Y, M, D - i), n = 0;
+    hs.forEach(function(h) { if (on(dt, h.id)) n++; });
+    week.push({ p: hs.length ? Math.round(n / hs.length * 100) : 0, t: DAYS_RU[dt.getDay()].slice(0, 2) + ' ' + dt.getDate() + ': ' + n + '/' + hs.length });
+  }
+  var dim = new Date(Y, M + 1, 0).getDate(), md = 0;
+  for (var d2 = 1; d2 <= dim; d2++) hs.forEach(function(h) { if (on(new Date(Y, M, d2), h.id)) md++; });
+  return { rows: rows, done: done, total: hs.length, pct: hs.length ? Math.round(done / hs.length * 100) : 0,
+           week: week, month: hs.length ? Math.round(md / (hs.length * dim) * 100) : 0 };
+}
+
+function renderHabits() {
+  var body = document.getElementById('habBody'); if (!body) return;
+  if (!HAB.cfg.gist) {
+    body.innerHTML = '<div class="hab-empty"><p>Подключите GitHub Gist Habit Tracker, чтобы видеть привычки здесь.</p><button class="btn btn-p" onclick="habOpenSettings(event)">ПОДКЛЮЧИТЬ</button></div>';
+    return;
+  }
+  var m = habModel();
+  if (!m) { body.innerHTML = '<div class="hab-empty"><p>' + (HAB.state === 'error' || HAB.state === 'offline' ? habEsc(HAB.msg) : 'Загружаем привычки…') + '</p></div>'; return; }
+  var st = HAB.state === 'loading' ? 'Обновление…' : HAB.state === 'ok' ? 'Обновлено в ' + habTime(HAB.cache.fetched || Date.now()) : 'Показана последняя копия' + (HAB.cache.fetched ? ' · ' + habTime(HAB.cache.fetched) : '');
+  body.innerHTML =
+    '<div class="hab-summary"><div class="hab-ring-wrap"><div class="hab-ring" style="--p:' + m.pct + '"></div><div class="hab-pct">' + m.pct + '%</div></div>' +
+    '<div class="hab-sum"><b>' + m.done + ' <span>/</span> ' + m.total + '</b><span>привычек выполнено сегодня</span></div><div class="hab-week-mini">' + m.week.map(function(w){return '<i style="--h:'+w.p+'%" title="'+habEsc(w.t)+'"></i>';}).join('') + '</div></div>' +
+    (m.total ? '<div class="hab-list">' + m.rows.map(function(r) {
+      return '<div class="hab-row' + (r.d ? ' done' : '') + '"><span class="hab-emo">' + habEsc(r.h.e) + '</span><span class="hab-name" title="' + habEsc(r.h.n) + '">' + habEsc(r.h.n) + '</span><span class="hab-chk">' + (r.d ? '✓' : '') + '</span></div>';
+    }).join('') + '</div>' : '<div class="hab-empty"><p>В трекере пока нет привычек.</p></div>') +
+    '<div class="hab-foot"><span class="hab-dot ' + HAB.state + '"></span><span>' + st + '</span><span class="hab-month">Месяц ' + m.month + '%</span></div>';
+}
+
+function renderHabConn() {
+  var box = document.getElementById('habConn'); if (!box) return;
+  var g = HAB.cfg.gist, stop = 'event.stopPropagation();';
+  if (g) {
+    box.innerHTML = '<div class="hab-conn-ok"><span class="hab-dot ' + HAB.state + '"></span>Подключено · Gist …' + habEsc(g.slice(-6)) + '</div>' +
+      '<div style="display:flex;gap:7px;margin-top:8px"><button class="btn btn-s" style="font-size:9px" onclick="' + stop + 'habRefresh()">ОБНОВИТЬ</button>' +
+      '<button class="btn btn-s" style="font-size:9px" onclick="' + stop + 'habDisconnect()">ОТКЛЮЧИТЬ</button></div>' +
+      '<div class="hab-note">Только чтение: страница не может изменить ваши привычки.</div>';
+    return;
+  }
+  box.innerHTML = '<input class="s-input" id="habGistInp" placeholder="Gist ID или ссылка на Gist" autocomplete="off" spellcheck="false" onkeydown="if(event.key===\'Enter\'){' + stop + 'habConnect()}">' +
+    '<button class="btn btn-p" style="width:100%;margin-top:7px;font-size:9px" onclick="' + stop + 'habConnect()">ПОДКЛЮЧИТЬ</button>' +
+    '<div class="hab-note">Нет ID? Вставьте токен трекера: страница один раз найдёт Gist сама и не сохранит токен.</div>' +
+    '<input class="s-input" id="habTokInp" type="password" placeholder="ghp_… (один раз)" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+    '<button class="btn btn-s" style="width:100%;margin-top:7px;font-size:9px" onclick="' + stop + 'habDiscover()">НАЙТИ GIST ПО ТОКЕНУ</button>' +
+    '<div class="hab-note" id="habMsg"></div>';
+}
+
+
+renderHabits();renderHabConn();
+if(HAB.cfg.gist&&!(HAB.cache&&Date.now()-(HAB.cache.fetched||0)<HAB_MIN))habPull();
+setInterval(habPoll,30000);setInterval(renderHabits,60000);
+document.addEventListener('visibilitychange',habPoll);window.addEventListener('online',habPoll);window.addEventListener('focus',habPoll);
+
+// ── Погода (open-meteo, без ключа; обновление раз в 30 мин) ──
+var WX={city:lsGet('thx_city',null),data:lsGet('thx_wx',null),err:''};
+function wcInfo(c){return c===0?['☀️','Ясно']:c===1?['🌤️','Малооблачно']:c===2?['⛅','Облачно с прояснениями']:c===3?['☁️','Пасмурно']:c<=48?['🌫️','Туман']:c<=57?['🌦️','Морось']:c<=67?['🌧️','Дождь']:c<=77?['🌨️','Снег']:c<=82?['🌦️','Ливень']:c<=86?['🌨️','Снегопад']:['⛈️','Гроза'];}
+function deg(x){return Math.round(x)+'°';}
+function wxAsk(){var q=prompt('Город:',WX.city?WX.city.name||WX.city.q:'');if(!q||!q.trim())return;WX.city={q:q.trim()};WX.data=null;wxLoad(true);}
+function wxForm(){var i=$('wxInp');if(i&&i.value.trim()){WX.city={q:i.value.trim()};wxLoad(true);}}
+function wxRender(){
+  var b=$('wxBox');
+  if(!WX.city){b.innerHTML='<div class="w-head"><span>Погода</span></div><div class="w-note">Укажите город — прогноз подтянется сам.</div><div class="wx-form"><input id="wxInp" placeholder="Например, Москва" onkeydown="if(event.key===\'Enter\')wxForm()"><button class="btn btn-p" style="flex:none;padding:0 16px" onclick="wxForm()">ОК</button></div><div class="w-note">'+(WX.err||'')+'</div>';return;}
+  var d=WX.data,name=WX.city.name||WX.city.q;
+  var h='<div class="w-head"><span>'+habEsc(name)+'</span><button type="button" onclick="wxAsk()">Сменить</button></div>';
+  if(!d){b.innerHTML=h+'<div class="w-note">'+(WX.err||'Загружаю…')+'</div>';return;}
+  var w=wcInfo(d.cur.weather_code),days='';
+  for(var i=1;i<=3&&d.day.time[i];i++){var wd=new Date(d.day.time[i]+'T12:00');days+='<div><span>'+DAYS_RU[wd.getDay()].slice(0,2)+'</span><i>'+wcInfo(d.day.weather_code[i])[0]+'</i><b>'+deg(d.day.temperature_2m_max[i])+'</b><span>'+deg(d.day.temperature_2m_min[i])+'</span></div>';}
+  b.innerHTML=h+'<div class="wx-main"><span class="wx-ico">'+w[0]+'</span><div><div class="wx-t">'+deg(d.cur.temperature_2m)+'</div><div class="wx-d">'+w[1]+' · ощущается '+deg(d.cur.apparent_temperature)+'</div><div class="wx-d">Ветер '+Math.round(d.cur.wind_speed_10m)+' м/с · влажность '+d.cur.relative_humidity_2m+'%</div></div></div><div class="wx-days">'+days+'</div>'+(WX.err?'<div class="w-note">'+WX.err+'</div>':'');
+}
+async function wxLoad(force){
+  var c=WX.city;if(!c)return;
+  if(!force&&WX.data&&Date.now()-WX.data.t<1800000)return;
+  try{
+    if(!c.lat){
+      var g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name='+encodeURIComponent(c.q))).json(),p=g.results&&g.results[0];
+      if(!p){WX.err='Город не найден — попробуйте другое название';WX.city=null;wxRender();return;}
+      c={q:c.q,name:p.name,lat:p.latitude,lon:p.longitude};WX.city=c;lsSet('thx_city',c);
+    }
+    var j=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4&wind_speed_unit=ms')).json();
+    if(!j.current)throw 0;
+    WX.data={t:Date.now(),cur:j.current,day:j.daily};lsSet('thx_wx',WX.data);WX.err='';
+  }catch(e){WX.err='Нет связи · показана последняя копия';}
+  wxRender();
+}
+wxRender();wxLoad();setInterval(function(){if(!document.hidden)wxLoad();},600000);
+
+// ── Фокус-таймер ──
+var FT={m:25,left:1500,run:false,end:0,iv:null},FC=lsGet('thx_focus',{d:'',n:0});
+function todayKey(){var n=new Date();return n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate();}
+if(FC.d!==todayKey())FC={d:todayKey(),n:0};
+function ftRender(){
+  var tot=FT.m*60;$('ftTime').textContent=pad(Math.floor(FT.left/60))+':'+pad(FT.left%60);
+  $('ftRing').style.setProperty('--p',Math.round((1-FT.left/tot)*100));
+  $('ftGo').textContent=FT.run?'Пауза':(FT.left<tot?'Продолжить':'Старт');
+  $('ftCount').textContent=FC.n?'Сегодня: '+FC.n:'';
+  document.title=FT.run?$('ftTime').textContent+' · THORYXX':'THORYXX';
+  document.querySelectorAll('#ftModes button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===FT.m);});
+}
+function ftStop(){clearInterval(FT.iv);FT.run=false;}
+function ftMode(m){ftStop();FT.m=m;FT.left=m*60;ftRender();}
+function ftTick(){
+  FT.left=Math.max(0,Math.round((FT.end-Date.now())/1000));
+  if(FT.left<=0){ftStop();if(FT.m!==5){FC.n++;lsSet('thx_focus',FC);}toast(FT.m===5?'Пауза закончилась':'Сессия завершена');FT.left=FT.m*60;}
+  ftRender();
+}
+$('ftGo').addEventListener('click',function(){
+  if(FT.run){ftTick();ftStop();}
+  else{FT.run=true;FT.end=Date.now()+FT.left*1000;FT.iv=setInterval(ftTick,500);}
+  ftRender();
+});
+$('ftModes').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ftMode(+b.dataset.m);});
+ftRender();
+
+// ── Параметры, эффекты ──
+function applyFX(){document.body.classList.toggle('lg',!!FX.lg);var t=$('tog-lg');if(t)t.className='tog'+(FX.lg?' on':'');}
+function toggleLG(){FX.lg=!FX.lg;lsSet('thx_fx',FX);applyFX();}
+applyFX();
+function toggleSettings(){var p=$('settingsPanel');p.classList.toggle('open');if(p.classList.contains('open')){applyFX();renderHabConn();renderQLMgr();}}
+document.addEventListener('click',function(e){var p=$('settingsPanel'),b=$('settingsBtn');if(p.classList.contains('open')&&!p.contains(e.target)&&!b.contains(e.target))p.classList.remove('open');});
+function closeIfBg(e,id){if(e.target.id===id)$(id).classList.remove('open');}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open');});$('settingsPanel').classList.remove('open');}
+  if((e.metaKey||e.ctrlKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();$('searchInp').focus();$('searchInp').select();}
+});
+// подсветка стекла следует за курсором
+document.addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest('.g');if(!g)return;var r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px');});
+var toastTimer;
+function toast(m){var el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2500);}
+
+</script>
+</body>
+</html>
