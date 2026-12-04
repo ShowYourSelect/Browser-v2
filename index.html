@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>THORYXX</title>
+<script>
+/* Единственный источник состояния темы: localStorage.thx_theme ('light'|'dark'|'system') -> html[data-pref], html[data-theme]. Выполняется до первой отрисовки: мигания нет. */
+(function(){var h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+function ls(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+var T=window.Theme={pref:'dark',ui:null,
+ eff:function(){return T.pref==='system'?(mq.matches?'dark':'light'):T.pref;},
+ apply:function(anim){if(anim){h.classList.add('tt');clearTimeout(T.t);T.t=setTimeout(function(){h.classList.remove('tt');},700);}
+  h.dataset.pref=T.pref;h.dataset.theme=T.eff();if(T.ui)T.ui();},
+ set:function(p){if(p!=='light'&&p!=='dark'&&p!=='system')return;T.pref=p;try{localStorage.setItem('thx_theme',JSON.stringify(p));}catch(e){}T.apply(true);}};
+var p=ls('thx_theme');T.pref=(p==='light'||p==='dark'||p==='system')?p:'dark';T.apply(false);
+mq.addEventListener('change',function(){if(T.pref==='system')T.apply(true);});
+addEventListener('storage',function(e){if(e.key==='thx_theme'){var v=ls('thx_theme');if(v==='light'||v==='dark'||v==='system'){T.pref=v;T.apply(true);}}});
+/* заставка: только при открытии вкладки (navigate), один раз за сессию вкладки, если включена */
+var fx=ls('thx_fx')||{},nav=(performance.getEntriesByType('navigation')[0]||{}).type,seen;
+try{seen=sessionStorage.getItem('thx_s');sessionStorage.setItem('thx_s','1');}catch(e){}
+if(fx.splash!==false&&nav==='navigate'&&!seen){h.classList.add('splash','hold');setTimeout(function(){if(!window.__sp)h.classList.remove('splash','hold');},15000);}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@200;300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lg">
+<div id="splash" aria-hidden="true"><svg id="spSvg" aria-hidden="true"></svg><p id="spSub">Your workspace is ready.</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<div class="stage">
+  <aside class="side g" id="bkSection" aria-label="Сайты">
+    <div class="side-head"><h2>Сайты</h2><button class="round" type="button" onclick="openBkModal()" aria-label="Добавить сайт">＋</button></div>
+    <div class="bk-grid" id="bkGrid"></div>
+  </aside>
+
+  <main class="center">
+    <header class="hero"><div class="clock" id="clock" aria-label="Текущее время"><span class="clk-main"><span class="clk-slot" id="clkH0"><span class="clk-ch">-</span></span><span class="clk-slot" id="clkH1"><span class="clk-ch">-</span></span><span class="clk-sep">:</span><span class="clk-slot" id="clkM0"><span class="clk-ch">-</span></span><span class="clk-slot" id="clkM1"><span class="clk-ch">-</span></span></span><sup class="clk-sec" aria-hidden="true"><span class="clk-slot clk-s-slot" id="clkS0"><span class="clk-ch">-</span></span><span class="clk-slot clk-s-slot" id="clkS1"><span class="clk-ch">-</span></span></sup></div><div class="date" id="dateStr"></div></header>
+    <div class="search-wrap" id="sBar" data-mode="search">
+      <button class="mode-btn g" id="modePrev" type="button" aria-label="Режим Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="search g" id="searchBox">
+        <i class="aura" aria-hidden="true"></i>
+        <div class="sel-stack">
+          <select id="engineSel" aria-label="Поисковик">
+        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option><option value="https://www.google.com/search?q=">Google</option><option value="https://yandex.ru/search/?text=">Yandex</option><option value="https://www.bing.com/search?q=">Bing</option><option value="https://search.brave.com/search?q=">Brave</option><option value="https://www.youtube.com/results?search_query=">YouTube</option><option value="https://github.com/search?q=">GitHub</option><option value="https://stackoverflow.com/search?q=">StackOverflow</option><option value="https://www.reddit.com/search/?q=">Reddit</option><option value="https://www.wikipedia.org/search-redirect.php?search=">Wikipedia</option>
+      </select>
+          <div class="tr-sel" id="trGroup"><select id="trPair" aria-label="Направление перевода"></select><select id="trSite" aria-label="Переводчик"></select></div>
+        </div>
+        <input id="searchInp" type="text" placeholder="Поиск в интернете..." autocomplete="off">
+        <button id="searchBtn" type="button" aria-label="Искать"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><svg class="ic-t" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></button>
+      </div>
+      <button class="mode-btn g" id="modeNext" type="button" aria-label="Режим Translate" title="Translate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="tr-drawer" id="trDrawer" aria-live="polite">
+      <div class="tr-drawer-in">
+        <div class="tr-pad">
+          <div class="tr-box g" id="trBox">
+            <div class="tr-body">
+              <div class="tr-meta" id="trMeta">RU ↔ EN</div>
+              <div class="tr-text is-empty" id="trOut">Перевод появится здесь...</div>
+            </div>
+            <div class="tr-acts">
+              <button type="button" class="tr-act" id="trSearch" title="Найти перевод" aria-label="Найти перевод" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg></button>
+              <button type="button" class="tr-act" id="trCopy" title="Копировать перевод" aria-label="Копировать перевод" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              <button type="button" class="tr-act" id="trOpen" title="Открыть в переводчике" aria-label="Открыть в переводчике"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mode-lbl" id="modeLbl" role="tablist" aria-label="Режим строки"><button type="button" role="tab" data-m="search">Search</button><button type="button" role="tab" data-m="translate">Translate</button><i></i></div>
+    <div class="ql-list" id="qlList"></div>
+
+    <section class="hab g" aria-label="Привычки">
+      <div class="hab-head"><div class="hab-title"><span>✳</span> МОЙ ПРОГРЕСС</div><div class="hab-tools"><span><i></i>LIVE SYNC</span><button class="round" onclick="habRefresh()" title="Обновить" aria-label="Обновить">↻</button></div></div>
+      <div id="habBody"></div>
+    </section>
+
+    <div class="widgets">
+      <section class="widget g" id="wxBox" aria-label="Погода"></section>
+      <section class="widget g" id="histBox" aria-label="История поиска">
+        <div class="w-head"><span>История поиска</span><button type="button" id="histClearBtn" onclick="clearSearchHistory()">Очистить</button></div>
+        <div class="hist-list" id="histList"></div>
+      </section>
+      <section class="widget g" id="focusBox" aria-label="Фокус" hidden>
+        <div class="w-head"><span>Фокус</span><span class="w-note" id="ftCount"></span></div>
+        <div class="ft-body">
+          <div class="ft-ring"><i id="ftRing" style="--p:0"></i><b id="ftTime">25:00</b></div>
+          <div class="ft-ctl">
+            <div class="seg" id="ftModes"><button data-m="25" class="on">25</button><button data-m="50">50</button><button data-m="5">Пауза</button></div>
+            <button class="ft-go" id="ftGo" type="button">Старт</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="side g" id="folderSection" aria-label="Папки">
+    <div class="side-head"><h2>Папки</h2><button class="round" type="button" onclick="createFolder()" aria-label="Создать папку">＋</button></div>
+    <div class="folder-list" id="folderList"></div>
+  </aside>
+</div>
+
+<button class="fab round g" id="settingsBtn" onclick="toggleSettings()" aria-label="Параметры">⚙</button>
+<div class="settings g" id="settingsPanel">
+  <h3>Параметры</h3>
+  <div class="s-sect"><div class="s-label">Тема</div><div class="th-row" id="thRow" role="radiogroup" aria-label="Тема интерфейса"><label class="th-card"><input type="radio" name="th" value="light" class="sr"><span class="th-pv"><span class="pv l"><b></b><u></u><s></s><s></s><s></s></span></span><span class="th-l">Light</span></label><label class="th-card"><input type="radio" name="th" value="dark" class="sr"><span class="th-pv"><span class="pv d"><b></b><u></u><s></s><s></s><s></s></span></span><span class="th-l">Dark</span></label><label class="th-card"><input type="radio" name="th" value="system" class="sr"><span class="th-pv"><span class="pv l"><b></b><u></u><s></s><s></s><s></s></span><span class="pv d half"><b></b><u></u><s></s><s></s><s></s></span></span><span class="th-l">System</span></label><i class="th-bar"></i></div></div>
+  <div class="s-sect"><div class="s-label">Привычки (Habit Tracker)</div><div id="habConn"></div></div>
+  <div class="s-sect"><div class="tog-row"><span>Приветствие при запуске</span><button class="tog on" id="tog-sp" onclick="toggleSP()" aria-label="Переключить приветствие"></button></div>
+  <div class="tog-row" style="margin-top:12px"><span>Эффект жидкого стекла</span><button class="tog on" id="tog-lg" onclick="toggleLG()" aria-label="Переключить"></button></div><div class="hab-note">Преломление фона работает в Chrome. Если тормозит — выключите.</div></div>
+  <div class="s-sect"><div class="s-label">Правый нижний блок</div><div class="seg" id="wgSeg"><button type="button" data-w="history" class="on">История</button><button type="button" data-w="pomo">Pomodoro</button></div></div>
+  <div class="s-sect"><div class="s-label">Быстрые ссылки</div><div id="qlMgr"></div>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="qlOpen()">＋ Добавить ссылку</button>
+  </div>
+  <div style="display:flex;gap:8px"><button class="btn" onclick="if(confirm('Сбросить ВСЕ данные?')){localStorage.clear();location.reload()}">Сброс</button><button class="btn btn-p" onclick="toggleSettings()">Готово</button></div>
+</div>
+
+<div class="overlay" id="bkOverlay" onclick="closeIfBg(event,'bkOverlay')">
+  <div class="modal g">
+    <div class="modal-title" id="bkModalTitle">Новая закладка</div>
+    <div class="mf"><label>Название</label><input type="text" id="bkName" placeholder="Название сайта"></div>
+    <div class="mf"><label>Адрес</label><input type="text" id="bkUrl" placeholder="https://..."></div>
+    <div class="mf"><label for="bkEmoji">Иконка — любой символ или эмодзи</label><div class="icon-input-row"><input type="text" id="bkEmoji" maxlength="16" placeholder="⚖️  🎮  🍎  💻" autocomplete="off"><span class="icon-preview" id="bkEmojiPreview">🌐</span></div><div class="icon-hint">Открыть эмодзи на macOS: Ctrl + ⌘ + Пробел</div></div>
+    <div class="modal-actions"><button class="btn" onclick="closeBkModal()">Отмена</button><button class="btn btn-p" onclick="saveBk()">Сохранить</button></div>
+  </div>
+</div>
+<div class="overlay" id="qlOverlay" onclick="closeIfBg(event,'qlOverlay')">
+  <div class="modal g" onkeydown="if(event.key==='Enter')qlSave()">
+    <div class="modal-title" id="qlTitle">Новая ссылка</div>
+    <div class="ql-prev"><span class="ql-item" id="qlPrev"></span></div>
+    <div class="mf"><label for="qlName">Название</label><input type="text" id="qlName" placeholder="Например, Почта" autocomplete="off"></div>
+    <div class="mf"><label for="qlUrl">Адрес</label><input type="text" id="qlUrl" placeholder="https://..." autocomplete="off"></div>
+    <div class="mf"><label for="qlIco">Иконка — любой эмодзи или символ</label><div class="icon-input-row"><input type="text" id="qlIco" placeholder="🔗" autocomplete="off" spellcheck="false"><button type="button" class="btn" style="flex:none;padding:0 14px" onclick="qlPick()" title="Выбрать эмодзи">😀</button></div><div class="icon-hint">Поле в фокусе → Control + Command + Пробел откроет системный выбор эмодзи macOS.</div></div>
+    <div class="modal-actions"><button class="btn" onclick="closeQlModal()">Отмена</button><button class="btn btn-p" onclick="qlSave()">Сохранить</button></div>
+  </div>
+</div>
+<div class="overlay" id="dlgOverlay" onclick="closeIfBg(event,'dlgOverlay')">
+  <div class="modal g" id="dlgModal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="modal-title" id="dlgTitle"></div>
+    <div id="dlgBody"></div>
+    <div class="modal-actions"><button class="btn" id="dlgCancel" type="button">Отмена</button><button class="btn btn-p" id="dlgOk" type="button">Сохранить</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
